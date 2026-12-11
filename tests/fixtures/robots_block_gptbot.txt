@@ -1,0 +1,9 @@
+# Sample robots.txt: blocks only OpenAI's training crawler.
+User-agent: GPTBot
+Disallow: /
+
+User-agent: *
+Disallow: /admin/
+Allow: /admin/help/
+
+Sitemap: https://example.com/sitemap.xml

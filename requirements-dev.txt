@@ -1,0 +1,4 @@
+# Extra libraries used ONLY to validate the auditor (Milestone 8), never by the auditor itself.
+# Install with: pip install -r requirements-dev.txt
+-r requirements.txt
+protego==0.7.0

@@ -1,0 +1,13 @@
+date,engine,prompt,mentioned,cited,our_cited_urls,other_cited_urls,notes
+2026-12-01,ChatGPT,best green tea temperature,yes,yes,https://tea.example.com/guide,https://www.wikipedia.org/wiki/Green_tea https://teaforum.example.net/x,
+2026-12-01,Perplexity,best green tea temperature,yes,no,,https://wikipedia.org/wiki/Green_tea,
+2026-12-01,ChatGPT,how long to steep green tea,no,no,,https://www.wikipedia.org/wiki/Green_tea,
+2026-12-01,Perplexity,how long to steep green tea,no,no,,https://teaforum.example.net/steep,
+2026-12-02,chatgpt,best green tea temperature,yes,no,,,engine name typed in lowercase on purpose
+2026-12-02,Perplexity,best green tea temperature,yes,yes,https://tea.example.com/guide,https://wikipedia.org/x,
+2026-12-02,Gemini,can you reuse tea leaves,no,no,,,
+12/03/2026,ChatGPT,how long to steep green tea,no,no,,,BAD ROW: date in the wrong format
+2026-12-03,Gemini,best green tea temperature,yes,maybe,,,BAD ROW: cited is not yes/no
+2026-12-03,Claude,best green tea temperature,yes,yes,tea.example.com/guide,,
+2026-12-03,Claude,can you reuse tea leaves,no,no,,,
+2026-12-03,ChatGPT,best green tea temperature,no,no,https://tea.example.com/guide,,BAD ROW: lists our page but says not cited

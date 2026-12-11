@@ -1,0 +1,130 @@
+{
+  "_about": "Known crawlers that matter for AI answers. Each entry was checked against the vendor's own documentation on the date below. Update this file when vendors change their crawlers.",
+  "_last_verified": "2026-12-11",
+  "_groups": {
+    "answer": "Finds pages to show or cite in AI search answers. Blocking it is documented to reduce or remove visibility.",
+    "user": "Fetches a page only when a person asks the AI to. Some vendors say these may not follow robots.txt.",
+    "training": "Collects content to train AI models. Blocking it is a legitimate business choice, not an error."
+  },
+  "crawlers": [
+    {
+      "token": "OAI-SearchBot",
+      "company": "OpenAI",
+      "group": "answer",
+      "purpose": "Shows websites in ChatGPT search answers. OpenAI: opted-out sites 'will not be shown in ChatGPT search answers'.",
+      "docs": "https://developers.openai.com/api/docs/bots"
+    },
+    {
+      "token": "Claude-SearchBot",
+      "company": "Anthropic",
+      "group": "answer",
+      "purpose": "Improves search results in Claude. Anthropic: blocking it 'may reduce your site's visibility'.",
+      "docs": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
+    },
+    {
+      "token": "PerplexityBot",
+      "company": "Perplexity",
+      "group": "answer",
+      "purpose": "Surfaces and links websites in Perplexity search results. Not used for model training.",
+      "docs": "https://docs.perplexity.ai/guides/bots"
+    },
+    {
+      "token": "Googlebot",
+      "company": "Google",
+      "group": "answer",
+      "purpose": "Google Search crawler. Controls Google Search including all Search features, such as AI Overviews.",
+      "docs": "https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers"
+    },
+    {
+      "token": "bingbot",
+      "company": "Microsoft",
+      "group": "answer",
+      "purpose": "Bing search crawler. Bing's guidelines say blocking it can keep content out of Copilot grounding (answer source) results.",
+      "docs": "https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a"
+    },
+    {
+      "token": "Applebot",
+      "company": "Apple",
+      "group": "answer",
+      "purpose": "Apple search (Spotlight, Siri, Safari); also provides content for Apple's generative answers.",
+      "docs": "https://support.apple.com/en-us/119829"
+    },
+    {
+      "token": "Meta-WebIndexer",
+      "company": "Meta",
+      "group": "answer",
+      "purpose": "Indexes pages for citations in Meta AI search answers.",
+      "docs": "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers"
+    },
+    {
+      "token": "ChatGPT-User",
+      "company": "OpenAI",
+      "group": "user",
+      "purpose": "Fetches a page when a ChatGPT user asks. OpenAI: 'robots.txt rules may not apply'.",
+      "docs": "https://developers.openai.com/api/docs/bots"
+    },
+    {
+      "token": "Claude-User",
+      "company": "Anthropic",
+      "group": "user",
+      "purpose": "Fetches a page when a Claude user asks. Anthropic: blocking it 'may reduce your site's visibility for user-directed web search'.",
+      "docs": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
+    },
+    {
+      "token": "Perplexity-User",
+      "company": "Perplexity",
+      "group": "user",
+      "purpose": "Fetches a page when a Perplexity user asks. Perplexity: it 'generally ignores robots.txt rules'.",
+      "docs": "https://docs.perplexity.ai/guides/bots"
+    },
+    {
+      "token": "Meta-ExternalFetcher",
+      "company": "Meta",
+      "group": "user",
+      "purpose": "Fetches a page when a Meta AI user asks. Meta: it 'may bypass robots.txt rules'.",
+      "docs": "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers"
+    },
+    {
+      "token": "GPTBot",
+      "company": "OpenAI",
+      "group": "training",
+      "purpose": "Collects content that may be used to train OpenAI's models. Independent of OAI-SearchBot.",
+      "docs": "https://developers.openai.com/api/docs/bots"
+    },
+    {
+      "token": "ClaudeBot",
+      "company": "Anthropic",
+      "group": "training",
+      "purpose": "Collects content that may be used to train Anthropic's models.",
+      "docs": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
+    },
+    {
+      "token": "Google-Extended",
+      "company": "Google",
+      "group": "training",
+      "purpose": "A control-only name (no separate crawler) for some of Google's AI uses beyond Search. Does not control Google Search; Googlebot does.",
+      "docs": "https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers"
+    },
+    {
+      "token": "Applebot-Extended",
+      "company": "Apple",
+      "group": "training",
+      "purpose": "A control-only name (does not crawl). Blocking it opts out of Apple model training; pages stay in Apple search.",
+      "docs": "https://support.apple.com/en-us/119829"
+    },
+    {
+      "token": "CCBot",
+      "company": "Common Crawl",
+      "group": "training",
+      "purpose": "Builds the public Common Crawl dataset, widely used to train AI models.",
+      "docs": "https://commoncrawl.org/ccbot"
+    },
+    {
+      "token": "meta-externalagent",
+      "company": "Meta",
+      "group": "training",
+      "purpose": "Crawls for uses such as training Meta's AI models.",
+      "docs": "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers"
+    }
+  ]
+}

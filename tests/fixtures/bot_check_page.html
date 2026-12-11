@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<!-- Modeled on the "prove you're a browser" page Reddit sent our auditor (shortened). -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Reddit</title>
+  <script>
+    document.addEventListener("DOMContentLoaded", async function () {
+      var form = document.forms[0];
+      form.elements.namedItem("solution").value = "abc123";
+      form.requestSubmit();
+    }, { once: true });
+  </script>
+  <style>main { display: flex; height: 100vh; }</style>
+</head>
+<body>
+  <main><div class="logo"></div></main>
+  <form method="post"><input type="hidden" name="solution" /></form>
+</body>
+</html>
