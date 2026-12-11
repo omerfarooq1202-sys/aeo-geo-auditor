@@ -6,25 +6,34 @@ It reports measurable facts and the evidence behind each result. It does not giv
 Results come in three separate categories that are never mixed:
 - **A. Technical access**: can crawlers reach and read the page? (robots.txt, status, indexing, sitemap...)
 - **B. Content structure (heuristic)**: is the content easy to quote? Rules of thumb, never failures.
-- **C. AI visibility (measured)**: do AI engines actually cite the site? (coming in Milestone 7)
+- **C. AI visibility (measured)**: do AI engines actually cite the site? Measured from AI answers you record.
 
-## Setup (once per PowerShell window)
-```powershell
-cd "C:\Users\Asus\Documents\Umer\Claude Projects\aeo-auditor"
-.venv\Scripts\Activate.ps1
-```
-First time only: `pip install -r requirements.txt`.
-If activation is blocked: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` (once).
+## Quick start
 
-## Use the web interface (easiest)
-```powershell
-python -m auditor.web
-```
-Then open **http://127.0.0.1:8000** in your browser, type a website address and click **Audit**.
-You can also upload your AI visibility log there, and see all past audits.
-It runs only on your computer: nobody else can reach it. Press `Ctrl+C` in PowerShell to stop it.
+You need **Python 3.12 or newer** ([download](https://www.python.org/downloads/); on Windows, tick
+"Add python.exe to PATH" while installing).
 
-## Or run an audit from the terminal
+1. **Get the code.** On this page click the green **Code** button, then **Download ZIP**, and unzip it.
+   (Or, if you use Git: `git clone https://github.com/omerfarooq1202-sys/aeo-geo-auditor.git`)
+2. **Start it.**
+   - **Windows:** double-click **`start_auditor.bat`**. The first time it installs what it needs (about a minute),
+     then your browser opens the auditor.
+   - **Mac / Linux:** open a terminal in the folder and run:
+     ```bash
+     python3 -m venv .venv
+     .venv/bin/pip install -r requirements.txt
+     .venv/bin/python -m auditor.web
+     ```
+     then open **http://127.0.0.1:8000**.
+3. **Type a website address and click Audit.** The report opens in your browser. Past audits are listed on the home page.
+
+The auditor runs only on your own computer: nobody else can reach it. Close its window (or press `Ctrl+C`) to stop it.
+
+## Terminal use (optional)
+
+Activate the environment first (`.venv\Scripts\Activate.ps1` on Windows PowerShell, `source .venv/bin/activate`
+on Mac/Linux). If Windows blocks activation, run once: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+
 ```powershell
 python -m auditor.main example.com
 ```
