@@ -1,7 +1,7 @@
 # Methodology
 
 How every check in the AEO/GEO Auditor works, what it can and cannot tell you, and how strong
-the evidence is that it matters. Tool version 0.1.0. Last reviewed 2026-12-11.
+the evidence is that it matters. Tool version 0.2.0 (checks unchanged since 0.1.0). Last reviewed 2026-12-11.
 
 ## Principles
 

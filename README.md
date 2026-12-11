@@ -16,7 +16,15 @@ cd "C:\Users\Asus\Documents\Umer\Claude Projects\aeo-auditor"
 First time only: `pip install -r requirements.txt`.
 If activation is blocked: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` (once).
 
-## Run an audit
+## Use the web interface (easiest)
+```powershell
+python -m auditor.web
+```
+Then open **http://127.0.0.1:8000** in your browser, type a website address and click **Audit**.
+You can also upload your AI visibility log there, and see all past audits.
+It runs only on your computer: nobody else can reach it. Press `Ctrl+C` in PowerShell to stop it.
+
+## Or run an audit from the terminal
 ```powershell
 python -m auditor.main example.com
 ```
@@ -61,6 +69,9 @@ python -m pytest -q
 | `auditor/robots.py` | robots.txt reader following RFC 9309 |
 | `auditor/checks/` | The checks: `technical.py`, `crawlers.py` (category A), `content.py` (category B) |
 | `auditor/report.py` | Terminal, JSON and HTML output |
+| `auditor/audit.py` | Runs one complete audit (shared by the terminal and the web interface) |
+| `auditor/web.py` | The local web interface (Flask) |
+| `templates/web/index.html` | Layout of the web interface's home page |
 | `data/ai_crawlers.json` | Known AI crawlers, with links to each vendor's documentation |
 | `templates/report.html` | Layout of the HTML report |
 | `tests/` | Automated tests and sample pages |

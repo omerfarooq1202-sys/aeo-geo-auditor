@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+{#
+  The home page of the web interface. This is a Jinja template (Flask's template language):
+    {{ something }}   prints a value, automatically escaped so it can never run as code
+    {% if / for %}    adds logic: show this only if..., repeat this for each...
+#}
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AEO/GEO Auditor</title>
+<style>
+  :root {
+    --bg: #ffffff; --text: #1d1d1f; --muted: #6b6b70; --line: #e3e3e6; --card: #fafafa; --accent: #2f5bd3;
+    --pass: #1b7f3b; --warn: #9a6300; --fail: #b3261e; --info: #3d5a80; --error-bg: #fdecea;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161618; --text: #ececef; --muted: #a0a0a8; --line: #2e2e33; --card: #1e1e21; --accent: #8fb3ff;
+      --pass: #5cc97b; --warn: #e3a92e; --fail: #ff7b72; --info: #8fb3e0; --error-bg: #3a1d1b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+  h1 { font-size: 1.8rem; margin: 0 0 4px; }
+  h2 { font-size: 1.2rem; margin: 44px 0 14px; }
+  .muted { color: var(--muted); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 22px; margin-top: 24px; }
+  label { display: block; font-weight: 600; margin-bottom: 6px; }
+  .hint { font-size: 0.88rem; color: var(--muted); margin: 4px 0 0; }
+  .row { display: flex; gap: 10px; }
+  input[type=text] { flex: 1; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px;
+                     background: var(--bg); color: var(--text); }
+  input[type=text]:focus, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  button { font: inherit; font-weight: 600; padding: 10px 22px; border: 0; border-radius: 6px;
+           background: var(--accent); color: var(--bg); cursor: pointer; }
+  button[disabled] { opacity: 0.6; cursor: wait; }
+  details { margin-top: 18px; }
+  summary { cursor: pointer; font-weight: 600; }
+  .error { background: var(--error-bg); border-left: 3px solid var(--fail); padding: 10px 14px; margin-top: 16px; }
+  #working { display: none; margin-top: 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.93rem; }
+  th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; color: var(--muted); }
+  td.site { overflow-wrap: anywhere; }
+  a { color: var(--accent); }
+  .s-pass { color: var(--pass); } .s-warn { color: var(--warn); } .s-fail { color: var(--fail); }
+  .counts span { white-space: nowrap; margin-right: 8px; font-weight: 600; }
+  footer { margin-top: 56px; font-size: 0.85rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>AEO/GEO Auditor</h1>
+  <p class="muted">Checks how ready a web page is to be read and cited by AI answer engines.
+  Every result shows its evidence. There is no invented overall score.</p>
+
+  <form class="card" method="post" action="/audit" enctype="multipart/form-data" id="audit-form">
+    {# The hidden secret token: proves this form came from this page, not another website. #}
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+
+    <label for="url">Website address</label>
+    <div class="row">
+      <input type="text" id="url" name="url" value="{{ url }}" placeholder="example.com" autofocus required
+             autocomplete="off" spellcheck="false">
+      <button type="submit" id="go">Audit</button>
+    </div>
+    <p class="hint">One page at a time, for example <code>example.com</code> or <code>example.com/blog/post</code>.</p>
+
+    <details>
+      <summary>Optional: add your AI visibility log (category C)</summary>
+      <p class="hint">A .csv file of AI answers you recorded (start from <code>templates/visibility_log.csv</code>).
+      Up to 1 MB. It is used for this audit, then deleted.</p>
+      <input type="file" name="visibility" accept=".csv">
+    </details>
+
+    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    <p id="working" class="muted" role="status">Auditing… this usually takes 10–30 seconds.</p>
+  </form>
+
+  <h2>Past audits</h2>
+  {% if audits %}
+  <table>
+    <thead>
+      <tr>
+        <th>Site</th><th>When</th>
+        <th>A. Technical</th><th>B. Content</th><th>C. Visibility</th><th>Files</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for a in audits %}
+      <tr>
+        <td class="site">{% if a.html %}<a href="/reports/{{ a.html }}">{{ a.site }}</a>{% else %}{{ a.site }}{% endif %}</td>
+        <td>{{ a.when_text }}</td>
+        {% for category in categories %}
+          {% set c = a.summary.get(category, {}) %}
+          <td class="counts">
+            {% if not c or c.total == 0 %}
+              <span class="muted">—</span>
+            {% else %}
+              {% if c[FAIL] %}<span class="s-fail">{{ c[FAIL] }} fail</span>{% endif %}
+              {% if c[WARN] %}<span class="s-warn">{{ c[WARN] }} warn</span>{% endif %}
+              <span class="s-pass">{{ c[PASS] }} pass</span>
+            {% endif %}
+          </td>
+        {% endfor %}
+        <td>{% if a.html %}<a href="/reports/{{ a.html }}">report</a> · {% endif %}<a href="/reports/{{ a.json }}">data</a></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p class="hint">Counts per category, not scores. Info results are not shown here; open a report for everything.</p>
+  {% else %}
+  <p class="muted">No audits yet. Type a website address above to run your first one.</p>
+  {% endif %}
+
+  <footer>AEO-GEO-Auditor v{{ version }} · running only on this computer</footer>
+</main>
+
+<script>
+  // While the audit runs, disable the button (so it isn't clicked twice) and show a "working" message.
+  document.getElementById("audit-form").addEventListener("submit", function () {
+    document.getElementById("go").disabled = true;
+    document.getElementById("go").textContent = "Auditing…";
+    document.getElementById("working").style.display = "block";
+  });
+</script>
+</body>
+</html>

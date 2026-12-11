@@ -3,7 +3,7 @@
 How we checked that the auditor's results are correct, what we found, and what is still unverified.
 Tool version 0.1.0, 2026-12-11.
 
-## 1. Automated tests (143)
+## 1. Automated tests (165)
 
 Every check is tested against small sample files whose correct answers were worked out by hand
 (`tests/fixtures/`). Run with `python -m pytest -q`. They cover:
@@ -13,7 +13,9 @@ Every check is tested against small sample files whose correct answers were work
   missing files, broken JSON-LD, pages built by JavaScript, Excel-style CSV files.
 - **Honesty rules** (`tests/test_honesty.py`): every check is documented in METHODOLOGY.md with the same evidence level
   as the code; content checks can never FAIL; there is no "score" anywhere; the same input always gives the same output.
-- **Security:** text from audited sites is escaped in the HTML report, so a hostile page cannot run code in it.
+- **Security:** text from audited sites is escaped in the HTML report and the web interface, so a hostile page cannot
+  run code in them. The web interface's protections are tested too: secret form token, only-this-computer host check,
+  .csv-only uploads up to 1 MB that are deleted after use, and only saved report files can be opened.
 
 ## 2. Cross-check against independent methods (10 real sites)
 
